@@ -27,9 +27,9 @@ Run
 Edit logo.txt to change the ASCII art displayed by yasfetch.
 
 ### Todo
-[x] Custom Logo Support
-[x] Retrieving Info
-[x] Custom Image Support
-[ ] Color customization
-[ ] Args support
-[ ] Configuration file for info
+- [x] Custom Logo Support
+- [x] Retrieving Info
+- [x] Custom Image Support
+- [ ] Color customization
+- [ ] Args support
+- [ ] Configuration file for info

@@ -9,19 +9,27 @@ Customizable ASCII logo through logo.txt.
 Lightweight and fast.
 
 ### Build
-Clone the repo:
+Clone the repository:
 ```
-clone this fucking repo
+git clone https://github.com/yasbtw/yasfetch
 ```
-Build it using Cmake if u arent a dumb fuck:
+Build it using CMake:
 ```
 cmake -S . -B build
 cmake --build build
 ```
-RUN: fr
+Run
 ```
 ./build/yasfetch
 ```
 
 ### Customization
 Edit logo.txt to change the ASCII art displayed by yasfetch.
+
+### Todo
+[x] Custom Logo Support
+[x] Retrieving Info
+[x] Custom Image Support
+[ ] Color customization
+[ ] Args support
+[ ] Configuration file for info

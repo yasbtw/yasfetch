@@ -1,0 +1,3 @@
+/home/yas/Documents/yasfetch/build/CMakeFiles/yasfetch.dir
+/home/yas/Documents/yasfetch/build/CMakeFiles/edit_cache.dir
+/home/yas/Documents/yasfetch/build/CMakeFiles/rebuild_cache.dir

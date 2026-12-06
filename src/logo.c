@@ -53,25 +53,18 @@ snprintf(mem_str, sizeof(mem_str), "%.2f GiB / %.2f GiB",
     ['r'] = RESET
 };
 
-    // but the logo is dynamic it reads it soo i still dont know how i will implement the placeholders for the info aka %info%, %machine% into its own file
-  //  static char inf[256];
-        
-    //     snprintf(inf, sizeof(inf),
-    //         "\n\n"
-    //          "yas@%s\n"
-    //     ROW(ACCENT,  "Kernel", "%s %s")
-    //     ROW(ACCENT,   "Shell",  "bash")
-    //     ROW(ACCENT,    "Uptime", "%lluh %llum")
-    //     ROW(ACCENT, "Mem",    "%.2f gb/ %.2f gb"),
-    //          u.nodename, u.sysname, u.release,
-    //           UPTIME_HOURS(uptime), UPTIME_MINUTES(uptime),
-             
-    //          mem.used_gb, mem.total_gb);
 
+static const char *DEFAULT_TMPL =
+    "yas@%h\n"
+    "OS:     %o\n"
+    "Kernel: %k\n"
+    "Shell:  %s\n"
+    "Uptime: %u\n"
+    "Mem:    %m\n";
 static char inf[2048];
-render_tmpl(inf, sizeof(inf), filepath("template.txt"), "", vars);
+render_tmpl(inf, sizeof(inf), filepath("template.txt"), DEFAULT_TMPL, vars);
 
-    return inf;//inf;
+    return inf;
 }
 
 

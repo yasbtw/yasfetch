@@ -1,3 +1,5 @@
+#ifndef MEM_H
+#define MEM_H
 #include <fcntl.h>
 #include <stdio.h>
 #include <string.h>
@@ -35,3 +37,4 @@ static inline int get_mem_info(mem_info_t *out) {
     out->used_gb  = (float)(total_kb - avail_kb) * (1.0f / 1048576.0f);
     return 0;
 }
+#endif

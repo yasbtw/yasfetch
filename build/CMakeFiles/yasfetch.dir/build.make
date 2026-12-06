@@ -72,24 +72,10 @@ include CMakeFiles/yasfetch.dir/flags.make
 CMakeFiles/yasfetch.dir/codegen:
 .PHONY : CMakeFiles/yasfetch.dir/codegen
 
-CMakeFiles/yasfetch.dir/src/main.c.o: CMakeFiles/yasfetch.dir/flags.make
-CMakeFiles/yasfetch.dir/src/main.c.o: /home/yas/Documents/yasfetch/src/main.c
-CMakeFiles/yasfetch.dir/src/main.c.o: CMakeFiles/yasfetch.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yas/Documents/yasfetch/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/yasfetch.dir/src/main.c.o"
-	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/yasfetch.dir/src/main.c.o -MF CMakeFiles/yasfetch.dir/src/main.c.o.d -o CMakeFiles/yasfetch.dir/src/main.c.o -c /home/yas/Documents/yasfetch/src/main.c
-
-CMakeFiles/yasfetch.dir/src/main.c.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/yasfetch.dir/src/main.c.i"
-	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/yas/Documents/yasfetch/src/main.c > CMakeFiles/yasfetch.dir/src/main.c.i
-
-CMakeFiles/yasfetch.dir/src/main.c.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/yasfetch.dir/src/main.c.s"
-	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/yas/Documents/yasfetch/src/main.c -o CMakeFiles/yasfetch.dir/src/main.c.s
-
 CMakeFiles/yasfetch.dir/src/logo.c.o: CMakeFiles/yasfetch.dir/flags.make
 CMakeFiles/yasfetch.dir/src/logo.c.o: /home/yas/Documents/yasfetch/src/logo.c
 CMakeFiles/yasfetch.dir/src/logo.c.o: CMakeFiles/yasfetch.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yas/Documents/yasfetch/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/yasfetch.dir/src/logo.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yas/Documents/yasfetch/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object CMakeFiles/yasfetch.dir/src/logo.c.o"
 	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/yasfetch.dir/src/logo.c.o -MF CMakeFiles/yasfetch.dir/src/logo.c.o.d -o CMakeFiles/yasfetch.dir/src/logo.c.o -c /home/yas/Documents/yasfetch/src/logo.c
 
 CMakeFiles/yasfetch.dir/src/logo.c.i: cmake_force
@@ -100,20 +86,50 @@ CMakeFiles/yasfetch.dir/src/logo.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/yasfetch.dir/src/logo.c.s"
 	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/yas/Documents/yasfetch/src/logo.c -o CMakeFiles/yasfetch.dir/src/logo.c.s
 
+CMakeFiles/yasfetch.dir/src/main.c.o: CMakeFiles/yasfetch.dir/flags.make
+CMakeFiles/yasfetch.dir/src/main.c.o: /home/yas/Documents/yasfetch/src/main.c
+CMakeFiles/yasfetch.dir/src/main.c.o: CMakeFiles/yasfetch.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yas/Documents/yasfetch/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object CMakeFiles/yasfetch.dir/src/main.c.o"
+	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/yasfetch.dir/src/main.c.o -MF CMakeFiles/yasfetch.dir/src/main.c.o.d -o CMakeFiles/yasfetch.dir/src/main.c.o -c /home/yas/Documents/yasfetch/src/main.c
+
+CMakeFiles/yasfetch.dir/src/main.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/yasfetch.dir/src/main.c.i"
+	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/yas/Documents/yasfetch/src/main.c > CMakeFiles/yasfetch.dir/src/main.c.i
+
+CMakeFiles/yasfetch.dir/src/main.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/yasfetch.dir/src/main.c.s"
+	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/yas/Documents/yasfetch/src/main.c -o CMakeFiles/yasfetch.dir/src/main.c.s
+
+CMakeFiles/yasfetch.dir/src/sysmon/mem.c.o: CMakeFiles/yasfetch.dir/flags.make
+CMakeFiles/yasfetch.dir/src/sysmon/mem.c.o: /home/yas/Documents/yasfetch/src/sysmon/mem.c
+CMakeFiles/yasfetch.dir/src/sysmon/mem.c.o: CMakeFiles/yasfetch.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yas/Documents/yasfetch/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object CMakeFiles/yasfetch.dir/src/sysmon/mem.c.o"
+	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/yasfetch.dir/src/sysmon/mem.c.o -MF CMakeFiles/yasfetch.dir/src/sysmon/mem.c.o.d -o CMakeFiles/yasfetch.dir/src/sysmon/mem.c.o -c /home/yas/Documents/yasfetch/src/sysmon/mem.c
+
+CMakeFiles/yasfetch.dir/src/sysmon/mem.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/yasfetch.dir/src/sysmon/mem.c.i"
+	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/yas/Documents/yasfetch/src/sysmon/mem.c > CMakeFiles/yasfetch.dir/src/sysmon/mem.c.i
+
+CMakeFiles/yasfetch.dir/src/sysmon/mem.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/yasfetch.dir/src/sysmon/mem.c.s"
+	/usr/sbin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/yas/Documents/yasfetch/src/sysmon/mem.c -o CMakeFiles/yasfetch.dir/src/sysmon/mem.c.s
+
 # Object files for target yasfetch
 yasfetch_OBJECTS = \
+"CMakeFiles/yasfetch.dir/src/logo.c.o" \
 "CMakeFiles/yasfetch.dir/src/main.c.o" \
-"CMakeFiles/yasfetch.dir/src/logo.c.o"
+"CMakeFiles/yasfetch.dir/src/sysmon/mem.c.o"
 
 # External object files for target yasfetch
 yasfetch_EXTERNAL_OBJECTS =
 
-yasfetch: CMakeFiles/yasfetch.dir/src/main.c.o
 yasfetch: CMakeFiles/yasfetch.dir/src/logo.c.o
+yasfetch: CMakeFiles/yasfetch.dir/src/main.c.o
+yasfetch: CMakeFiles/yasfetch.dir/src/sysmon/mem.c.o
 yasfetch: CMakeFiles/yasfetch.dir/build.make
 yasfetch: CMakeFiles/yasfetch.dir/compiler_depend.ts
 yasfetch: CMakeFiles/yasfetch.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/yas/Documents/yasfetch/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking C executable yasfetch"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/yas/Documents/yasfetch/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking C executable yasfetch"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/yasfetch.dir/link.txt --verbose=$(VERBOSE)
 	/usr/sbin/cmake -E copy_if_different /home/yas/Documents/yasfetch/logo.txt /home/yas/Documents/yasfetch/build/logo.txt
 

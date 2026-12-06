@@ -10,6 +10,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/yas/Documents/yasfetch/src/logo.c" "CMakeFiles/yasfetch.dir/src/logo.c.o" "gcc" "CMakeFiles/yasfetch.dir/src/logo.c.o.d"
   "/home/yas/Documents/yasfetch/src/main.c" "CMakeFiles/yasfetch.dir/src/main.c.o" "gcc" "CMakeFiles/yasfetch.dir/src/main.c.o.d"
+  "/home/yas/Documents/yasfetch/src/sysmon/mem.c" "CMakeFiles/yasfetch.dir/src/sysmon/mem.c.o" "gcc" "CMakeFiles/yasfetch.dir/src/sysmon/mem.c.o.d"
   "" "yasfetch" "gcc" "CMakeFiles/yasfetch.dir/link.d"
   )
 

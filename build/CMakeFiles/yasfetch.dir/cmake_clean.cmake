@@ -4,6 +4,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/yasfetch.dir/src/logo.c.o.d"
   "CMakeFiles/yasfetch.dir/src/main.c.o"
   "CMakeFiles/yasfetch.dir/src/main.c.o.d"
+  "CMakeFiles/yasfetch.dir/src/sysmon/mem.c.o"
+  "CMakeFiles/yasfetch.dir/src/sysmon/mem.c.o.d"
   "yasfetch"
   "yasfetch.pdb"
 )

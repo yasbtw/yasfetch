@@ -113,6 +113,7 @@ preinstall/fast:
 
 # clear depends
 depend:
+	$(CMAKE_COMMAND) -P /home/yas/Documents/yasfetch/build/CMakeFiles/VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
@@ -185,6 +186,30 @@ src/main.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/yasfetch.dir/build.make CMakeFiles/yasfetch.dir/src/main.c.s
 .PHONY : src/main.c.s
 
+src/sysmon/mem.o: src/sysmon/mem.c.o
+.PHONY : src/sysmon/mem.o
+
+# target to build an object file
+src/sysmon/mem.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/yasfetch.dir/build.make CMakeFiles/yasfetch.dir/src/sysmon/mem.c.o
+.PHONY : src/sysmon/mem.c.o
+
+src/sysmon/mem.i: src/sysmon/mem.c.i
+.PHONY : src/sysmon/mem.i
+
+# target to preprocess a source file
+src/sysmon/mem.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/yasfetch.dir/build.make CMakeFiles/yasfetch.dir/src/sysmon/mem.c.i
+.PHONY : src/sysmon/mem.c.i
+
+src/sysmon/mem.s: src/sysmon/mem.c.s
+.PHONY : src/sysmon/mem.s
+
+# target to generate assembly for a file
+src/sysmon/mem.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/yasfetch.dir/build.make CMakeFiles/yasfetch.dir/src/sysmon/mem.c.s
+.PHONY : src/sysmon/mem.c.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -200,6 +225,9 @@ help:
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/sysmon/mem.o"
+	@echo "... src/sysmon/mem.i"
+	@echo "... src/sysmon/mem.s"
 .PHONY : help
 
 
@@ -211,6 +239,7 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
+	$(CMAKE_COMMAND) -P /home/yas/Documents/yasfetch/build/CMakeFiles/VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

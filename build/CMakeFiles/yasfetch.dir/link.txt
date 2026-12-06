@@ -1,1 +1,1 @@
-/usr/sbin/cc -Wl,--dependency-file=CMakeFiles/yasfetch.dir/link.d CMakeFiles/yasfetch.dir/src/main.c.o CMakeFiles/yasfetch.dir/src/logo.c.o -o yasfetch
+/usr/sbin/cc -Wl,--dependency-file=CMakeFiles/yasfetch.dir/link.d CMakeFiles/yasfetch.dir/src/logo.c.o CMakeFiles/yasfetch.dir/src/main.c.o CMakeFiles/yasfetch.dir/src/sysmon/mem.c.o -o yasfetch

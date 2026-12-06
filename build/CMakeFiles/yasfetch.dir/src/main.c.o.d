@@ -13,4 +13,5 @@ CMakeFiles/yasfetch.dir/src/main.c.o: \
  /usr/include/bits/types.h /usr/include/bits/typesizes.h \
  /usr/include/bits/time64.h /usr/include/bits/confname.h \
  /usr/include/bits/getopt_posix.h /usr/include/bits/getopt_core.h \
- /usr/include/bits/unistd_ext.h /home/yas/Documents/yasfetch/src/logo.h
+ /usr/include/bits/unistd_ext.h \
+ /home/yas/Documents/yasfetch/include/logo.h

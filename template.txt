@@ -1,0 +1,6 @@
+yas@%h
+OS:     %o
+Kernel: %k
+Shell:  %s
+Uptime: %u
+Mem:    %m

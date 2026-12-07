@@ -47,6 +47,26 @@ yasfetch -h                     # help
 </details>
 
 
+# `yasfetch` Template Formatting Guide
+
+`yasfetch` uses a lightweight, zero-allocation template engine to format system information. You can customize your output layout by editing `template.txt` using `%` placeholders.
+
+## Available `%` Placeholders
+
+| Flag | Description | Example Output |
+| :--- | :--- | :--- |
+| **`%h`** | System hostname (`nodename`) | `cachyos` |
+| **`%o`** | Operating system name & architecture | `CachyOS x86_64` |
+| **`%k`** | Kernel name & release version | `Linux 6.11.6-arch1-1` |
+| **`%s`** | Active user shell | `bash` |
+| **`%u`** | System uptime (hours and minutes) | `4h 12m` |
+| **`%m`** | Memory usage (`Used / Total` in GiB) | `3.42 GiB / 15.60 GiB` |
+| **`%%`** | Literal percent sign | `%` |
+
+*(Note: Any unrecognized `%` sequence—such as `%z`—will print the character following `%` literally.)*
+
+---
+
 ### Customization
 Edit logo.txt to change the ASCII art displayed by yasfetch.
 

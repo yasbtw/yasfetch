@@ -23,6 +23,30 @@ Run
 ./build/yasfetch
 ```
 
+### Usage
+```bash
+yasfetch                        # full-screen centered output
+yasfetch -a ~/logo.txt       # custom ASCII art file
+yasfetch -c ~/template.txt    # use a specific config file
+yasfetch --no-config            # ignore config entirely
+yasfetch -h                     # help
+```
+
+
+<details>
+<summary><strong>Example <code>template</code></strong></summary>
+
+```bash
+%ayas%r@%h
+%aOS%r:     %o
+%aKernel%r: %k
+%aShell%r:  %s
+%aUptime%r: %u
+%aMem%r:    %m
+```
+</details>
+
+
 ### Customization
 Edit logo.txt to change the ASCII art displayed by yasfetch.
 

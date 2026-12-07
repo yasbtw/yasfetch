@@ -10,9 +10,10 @@
 
 #define RESET   "\033[0m"
 #define RED   "\033[1;31m"
+#define COLOR "\033[1;37m"
 #define BOLD_GRAY  "\033[1;90m"
 #define ROW(color, label, fmt) color label ": " RESET fmt "\n"
-#define ACCENT     BOLD_GRAY
+#define ACCENT     COLOR
 struct utsname u;
 
 
@@ -50,6 +51,7 @@ snprintf(mem_str, sizeof(mem_str), "%.2f GiB / %.2f GiB",
     ['u'] = uptime_str,
     ['m'] = mem_str,
     ['a'] = ACCENT,   // Bonus: supports colors too!
+    ['b'] = COLOR,
     ['r'] = RESET
 };
 
@@ -74,7 +76,7 @@ char *fetch(char *p, char *fil){
     FILE *file = fopen(filepath(fil), "r");
     if (!file) return "Couldn't open file";
 
-    static char output[5000] = "\n\n";
+    static char output[5000] = "\n";
     char line[256];
         
     while (fgets(line, sizeof(line), file)) {

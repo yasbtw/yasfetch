@@ -2,6 +2,6 @@
 
 %a%n%r@%h
 %a⚙︎ Kernel%r: %k
-%aλ Shell%r:  %s
+%aλ Wm%r:  %w
 %a⏱ Uptime%r: %u
 %a≡ Mem%r:    %m

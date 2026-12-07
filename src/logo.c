@@ -7,6 +7,7 @@
 #include "uptime.h"
 #include "mem.h"
 #include "template.h"
+#include <stdlib.h>
 
 #define RESET   "\033[0m"
 #define RED   "\033[1;31m"
@@ -44,6 +45,7 @@ snprintf(mem_str, sizeof(mem_str), "%.2f GiB / %.2f GiB",
          mem.used_gb, mem.total_gb);
 
     const char *vars[256] = {
+        ['n'] = getenv("USER") ?: "user",
     ['h'] = u.nodename,
     ['o'] = "CachyOS",
     ['k'] = u.release,

@@ -1,6 +1,6 @@
 
 
-%ayas%r@%h
+%a%n%r@%h
 %a⚙︎ Kernel%r: %k
 %aλ Shell%r:  %s
 %a⏱ Uptime%r: %u

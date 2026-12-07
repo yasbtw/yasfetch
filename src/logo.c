@@ -28,7 +28,7 @@ struct utsname u;
         return path;
     }
 char *get_inf(){
-    if (uname(&u) != 0) return "UName couldn't load"; // Hardcoded uh info for NOW i will add them into a seperate file later
+    if (uname(&u) != 0) return "UName couldn't load";
 
     mem_info_t mem;
     get_mem_info(&mem);
@@ -83,7 +83,7 @@ char *fetch(char *p, char *fil){
         line[strcspn(line, "\n")] = 0;
         char *info_line = strsep(&p, "\n");
         size_t used = strlen(output);
-        snprintf(output + used, sizeof(output), "%-20s\t%s\n", line,  info_line ? info_line : "");
+        snprintf(output + used, sizeof(output), "%-20s%s\n", line,  info_line ? info_line : "");
     }
     fclose(file);
     return output;

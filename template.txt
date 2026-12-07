@@ -1,8 +1,7 @@
 
 
 %ayas%r@%h
-%aOS%r:     %o
-%aKernel%r: %k
-%aShell%r:  %s
-%aUptime%r: %u
-%aMem%r:    %m
+%a⚙︎ Kernel%r: %k
+%aλ Shell%r:  %s
+%a⏱ Uptime%r: %u
+%a≡ Mem%r:    %m

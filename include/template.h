@@ -14,12 +14,16 @@ static inline void render_tmpl(char *out, size_t max, const char *path, const ch
     raw[n > 0 ? n : 0] = '\0';
 
     size_t pos = 0;
+    
     for (const char *p = (n > 0) ? raw : fallback; *p && pos < max - 1; p++) {
+
         if (*p == '%' && p[1]) {
             unsigned char k = (unsigned char)*++p;
             pos += vars[k] ? (size_t)snprintf(out + pos, max - pos, "%s", vars[k]) : (out[pos] = (char)k, 1);
         } else {
             out[pos++] = *p;
+            if (*p == '\n' && p[1] && p[1] != '\n' && pos < max - 1) out[pos++] = '\t';
+
         }
     }
     out[pos] = '\0';

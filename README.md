@@ -69,6 +69,22 @@ yasfetch -h                   # help
 
 ---
 
+## Benchmarks
+
+Benchmarked on **CachyOS (`x86_64`)** my pc ofc using [`hyperfine`](https://github.com) (`--warmup 10 --runs 1000`):
+
+| Metric | Mean ± σ | Min … Max |
+| :--- | :--- | :--- |
+| **Wall Time** | **280.7 µs** ± 48.4 µs *(~0.28 ms)* | 238.9 µs … 637.2 µs |
+| **Memory** | **3.8 MiB** ± 0.1 MiB | 3.5 MiB … 3.9 MiB |
+
+```text
+Benchmark 1: yasfetch (1000 runs)
+                   mean ±     σ    min …   max
+  Wall Time [µs]  280.7 ±  48.4  238.9 … 637.2
+  Memory [MiB]      3.8 ±   0.1    3.5 …   3.9
+```
+
 ### Customization
 Edit logo.txt/template.txt to change the ASCII art displayed by yasfetch.
 

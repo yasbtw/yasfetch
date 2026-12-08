@@ -1,0 +1,8 @@
+
+
+%c%n%r@%h
+%c⚙︎ Kernel%r: %k
+%c★ Terminal%r: %t
+%cλ Wm%r:  %w
+%c⏱ Uptime%r: %u
+%c≡ Mem%r:    %m

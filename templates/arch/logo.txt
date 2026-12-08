@@ -7,14 +7,14 @@
              `/:-:++oooo+:
             `/++++/+++++++:
            `/++++++++++++++:
-          `/+++ooooooooooooo/`
-         ./ooosssso++osssssso+`
-        .oossssso-````/ossssss+`
-       -osssssso.      :ssssssso.
-      :osssssss/        osssso+++.
-     /ossssssss/        +ssssooo/-
-   `/ossssso+/:-        -:/+osssso+-
-  `+sso+:-`                 `.-/+oso:
- `++:.                           `-/+/
- .`                                 `/
+          `/+++o&cooooooo&rooooo/`
+&c         ./ooosssso++osssssso+`&r
+&c        .oossssso-````/ossssss+`&r
+&c       -osssssso.      :ssssssso.&r
+&c      :osssssss/        osssso+++.&r
+&c     /ossssssss/        +ssssooo/-&r
+&c   `/ossssso+/:-        -:/+osssso+-&r
+&c  `+sso+:-`                 `.-/+oso:&r
+&c `++:.                           `-/+/&r
+&c .`                                 `/&r
  

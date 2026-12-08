@@ -3,6 +3,7 @@
 #include <unistd.h>
 #include "logo.h"
 #include "path.h"
+#include <stdio.h>
 #define PRINT(str) write(1, (str), strlen(str))
 
 int main(int argc, char *argv[]) {
@@ -28,7 +29,7 @@ int main(int argc, char *argv[]) {
         Logo_path = argv[++i];
     }   else {
        
-        PRINT("Error: -a requires an argument\n");
+        PRINT("Error: -a logo path\n");
         return 1;
     } 
 
@@ -37,10 +38,23 @@ int main(int argc, char *argv[]) {
         Template_path = argv[++i];
     } else {
        
-        PRINT("Error: -c requires an argument\n");
+        PRINT("Error: -c template path\n");
         return 1;
     }
-      
+
+} else if (strcmp(argv[i], "-f") == 0 || strcmp(argv[i], "--f") == 0) {
+         if (i + 1 < argc) {
+            char* full_path = argv[++i];
+     
+        snprintf(Logo_path, strlen(Logo_path), "%s/%s", full_path, "logo.txt");
+             snprintf(Template_path, strlen(Logo_path), "%s/%s", full_path, "template.txt");
+     
+    }   else {
+       
+        PRINT("Error: -f requires config folder path\n");
+        return 1;
+    } 
+
         }
     
      }

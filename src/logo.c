@@ -9,6 +9,26 @@
 #include "mem.h"
 #include "template.h"
 #include <width.h>
+
+#define DEFAULT_TMPL "\n\n%a%n%r@%h\n %a⚙︎ Kernel%r: %k\n %a★ Terminal%r: %t\n %aλ WM%r: %w\n %a⏱ Uptime%r: %u\n %a≡ Mem%r: %m\n "
+#define VARS_LIST { \
+    ['n'] = getenv("USER") ?: "user", \
+    ['t'] = getenv("TERM") ?: "unknown", \
+    ['w'] = getenv("XDG_CURRENT_DESKTOP") ?: "tty", \
+    ['h'] = u.nodename, \
+    ['k'] = u.release, \
+    ['u'] = uptime_str, \
+    ['m'] = mem_str, \
+    ['a'] = ACCENT, \
+    ['b'] = RED, \
+    ['r'] = RESET \
+}
+#define COLOR_LIST {\
+    ['a'] = ACCENT,\
+    ['b'] = RED,\
+    ['r'] = RESET\
+};
+
 #define MAX_LOGO_SIZE (1024 * 1024) // 1 MiB max
 #define RESET   "\033[0m"
 #define RED   "\033[1;31m"
@@ -20,59 +40,33 @@
 
 
 struct utsname u;
+struct stat st;
 char *get_inf(char *path){
     if (uname(&u) != 0) return "UName couldn't load";
-
     mem_info_t mem;
     get_mem_info(&mem);
-
     long up = get_uptime();
-
     char uptime_str[32];
     char mem_str[32];
     snprintf(uptime_str, sizeof(uptime_str), "%lluh %llum", UPTIME_HOURS(up), UPTIME_MINUTES(up));
     snprintf(mem_str, sizeof(mem_str), "%.2f GiB / %.2f GiB", mem.used_gb, mem.total_gb);
-
-    const char *vars[256] = {
-    ['n'] = getenv("USER") ?: "user",
-    ['t'] = getenv("TERM") ?: "unknown",
-    ['w'] = getenv("XDG_CURRENT_DESKTOP") ?: "tty",
-    ['h'] = u.nodename,
-    ['k'] = u.release,
-    ['u'] = uptime_str,
-    ['m'] = mem_str,
-    ['a'] = ACCENT,
-    ['b'] = RED,
-    ['r'] = RESET
-};
-
-
-
-
-    static const char *DEFAULT_TMPL =
-    "\n\n%a%n%r@%h\n"
-    "%a⚙︎ Kernel%r: %k\n"
-    "%a★ Terminal%r: %t\n"
-    "%aλ WM%r: %w\n"
-    "%a⏱ Uptime%r: %u\n"
-    "%a≡ Mem%r: %m\n";
+    const char *vars[256] = VARS_LIST;
     static char inf[2048];
     render_tmpl(inf, sizeof(inf), path, DEFAULT_TMPL, vars);
     return inf;
 }
 
 
-char *fetch(char *p, char *fil){
-       const char *logo[256] = {
-    ['a'] = ACCENT,
-    ['b'] = RED,
-    ['r'] = RESET
-};
+char *fetch(char *p, char *fil){ // I got ts so messy sorry been working on it
+    // got my hands so dirty with this fuck
+    
+    const char *logo[256] = COLOR_LIST
+
     FILE *file = fopen(fil, "r");
-struct stat st;
+
 size_t size = (file && fstat(fileno(file), &st) == 0 && st.st_size > 0) ? (size_t)st.st_size : 0;
 size_t out_cap = (size * 2) + 2048;
-size++;
+
 if (size > MAX_LOGO_SIZE) {
     size = 0; 
        fclose(file);

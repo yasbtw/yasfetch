@@ -6,8 +6,8 @@
 #define PRINT(str) write(1, (str), strlen(str))
 
 int main(int argc, char *argv[]) {
- char* Logo_path = filepath("logo.txt");
- char* Template_path = filepath("template.txt");
+ char* Logo_path = filepath("config/logo.txt");
+ char* Template_path = filepath("config/template.txt");
 
    for (int i = 1; i < argc; i++) {
     if ((strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0)) {
@@ -42,8 +42,7 @@ int main(int argc, char *argv[]) {
     }
       
         }
-        
-
+    
      }
     
 

@@ -15,8 +15,7 @@ target_include_directories(yasfetch PRIVATE include)
 
 
 add_custom_command(TARGET yasfetch POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        "${CMAKE_SOURCE_DIR}/logo.txt"
-         "${CMAKE_SOURCE_DIR}/template.txt"
-        "$<TARGET_FILE_DIR:yasfetch>"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_SOURCE_DIR}/config"
+        "$<TARGET_FILE_DIR:yasfetch>/config"
 )

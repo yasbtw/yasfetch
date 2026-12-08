@@ -1,8 +1,0 @@
-
-
-%ayas%r@%h
-%aOS%r:     %o
-%aKernel%r: %k
-%aShell%r:  %s
-%aUptime%r: %u
-%aMem%r:    %m

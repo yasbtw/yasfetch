@@ -23,11 +23,12 @@
     ['b'] = RED, \
     ['r'] = RESET \
 }
+
 #define COLOR_LIST {\
     ['a'] = ACCENT,\
-    ['b'] = RED,\
-    ['r'] = RESET\
-};
+    ['b'] = RED, \
+    ['r'] = RESET \
+}
 
 #define MAX_LOGO_SIZE (1024 * 1024) // 1 MiB max
 #define RESET   "\033[0m"
@@ -60,7 +61,7 @@ char *get_inf(char *path){
 char *fetch(char *p, char *fil){ // I got ts so messy sorry been working on it
     // got my hands so dirty with this fuck
     
-    const char *logo[256] = COLOR_LIST
+    const char *logo[256] = COLOR_LIST;
 
     FILE *file = fopen(fil, "r");
 
@@ -71,17 +72,19 @@ if (size > MAX_LOGO_SIZE) {
     size = 0; 
        fclose(file);
         file = NULL;
-}
-char logo_buf[size]; 
-    int width = 0;
-    
+} 
+   
+    char logo_buf[size];
+    char *output = malloc(out_cap);
     char* l = malloc(out_cap);
-      char *output = malloc(out_cap);
+    char *l_orig = l;
+     
     if (!output) {
         if (file) fclose(file);
         return NULL;
     }
-  
+
+    int width = 0;
     if (file){
         
       size_t n = fread(logo_buf, 1, sizeof(logo_buf) , file);
@@ -106,6 +109,6 @@ while (l || p) {
     used += (size_t)snprintf(output + used, out_cap - used, "%s%*s%s\n", logo_line, width - visual_width(logo_line),"", info_line);
 }
 
-free(l);
+free(l_orig);
     return output;
 }

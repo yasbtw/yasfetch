@@ -27,7 +27,8 @@ Run
 ```bash
 yasfetch                      # yasfetch output
 yasfetch -a ~/logo.txt        # custom ASCII art file
-yasfetch -c ~/template.txt    # use a specific config file
+yasfetch -c ~/template.txt    # use a specific config info file
+yasfetch -f ~/config/         # load a specific config directory
 yasfetch -h                   # help
 ```
 

@@ -22,7 +22,7 @@ static inline void render_tmpl(char *out, size_t max, const char *path, const ch
             pos += vars[k] ? (size_t)snprintf(out + pos, max - pos, "%s", vars[k]) : (out[pos] = (char)k, 1);
         } else {
             out[pos++] = *p;
-            if (*p == '\n' && p[1] && p[1] != '\n' && pos < max - 1) out[pos++] = '\t';
+          //  if (*p == '\n' && p[1] && p[1] != '\n' && pos < max - 1) out[pos++] = '\t';
 
         }
     }

@@ -2,11 +2,15 @@
 #include <sys/utsname.h>
 #include <unistd.h>
 #include "logo.h"
-#define PRINT(str) write(1, (str), strlen(str) - 1)
+#include "path.h"
+#define PRINT(str) write(1, (str), strlen(str))
 
 int main(int argc, char *argv[]) {
+ char* Logo_path = filepath("logo.txt");
+ char* Template_path = filepath("template.txt");
 
-    if (argc > 1 && (strcmp(argv[1], "-h") == 0 || strcmp(argv[1], "--help") == 0)) {
+   for (int i = 1; i < argc; i++) {
+    if ((strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0)) {
         const char help_msg[] =
             "Usage: ./yasfetch \n"
             "\n"
@@ -15,11 +19,37 @@ int main(int argc, char *argv[]) {
 
         PRINT(help_msg);
         return 0;
+        }  else if (strcmp(argv[i], "-v") == 0 || strcmp(argv[i], "--version") == 0) {
+            static const char ver_msg[] = "yasfetch 1.0.0\n";
+            PRINT(ver_msg);
+            return 0;
+        }else if (strcmp(argv[i], "-a") == 0 || strcmp(argv[i], "--a") == 0) {
+         if (i + 1 < argc) {
+        Logo_path = argv[++i];
+    }   else {
+       
+        PRINT("Error: -a requires an argument\n");
+        return 1;
+    } 
+
+}else if (strcmp(argv[i], "-c") == 0 || strcmp(argv[i], "--c") == 0) {
+         if (i + 1 < argc) {
+        Template_path = argv[++i];
+    } else {
+       
+        PRINT("Error: -c requires an argument\n");
+        return 1;
     }
+      
+        }
+        
+
+     }
     
 
-    char* output = fetch(get_inf(), "logo.txt");
-    //write(1, output, strlen(output));
+    char* output = fetch(get_inf(Template_path), Logo_path);
+   // write(1, output, strlen(output));
+   
     PRINT(output);
     return 0;
 }

@@ -2,9 +2,12 @@
 #define PATH_H
 #include <string.h>
 #include <unistd.h>
+
 static inline char *filepath(char* file){
-        static char path[256];
-        ssize_t len = readlink("/proc/self/exe", path, sizeof(path) - 1);
+          static char paths[8][256]; // Holds up to 8 separate paths at once
+    static int idx = 0;
+    char *path = paths[idx++ % 8];
+        ssize_t len = readlink("/proc/self/exe", path, sizeof(paths[0]) - 1);
         if (len == -1) return "Can't locate image";
         path[len] = '\0';
         char *slash = strrchr(path, '/');

@@ -1,2 +1,2 @@
-char *get_inf(void);
+char *get_inf(char* path);
 char* fetch(char* p, char* fil);

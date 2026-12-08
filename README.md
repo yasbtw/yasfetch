@@ -97,3 +97,8 @@ Edit logo.txt/template.txt to change the ASCII art displayed by yasfetch.
 - [x] Args support
 - [x] Logo automatic padding width
 - [ ] Custom Image Support
+- [ ] Padding left option
+- [ ] Color reset per line
+- [ ] Hardware specifications
+- [ ] More configs
+- [ ] Add a third config file for global vars

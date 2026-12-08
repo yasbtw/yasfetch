@@ -59,9 +59,9 @@ char *fetch(char *p, char *fil) { // I got ts so messy sorry been working on it
     size_t n = fread(logo_buf, 1, sizeof(logo_buf), file);
     logo_buf[n] = '\0';
     fclose(file);
-    width = max_visual_width(logo_buf) + 3; // yes this was painful it caused my entire family to burn down
     // in a fire that was caused by calculating visual width
     render(l, out_cap, logo_buf, logo);
+    width = max_visual_width(l) + 3; // yes this was painful it caused my entire family to burn down
   } // I FUCKING HATE CALCUJLATING WIDTHSIAOHOIASHDASHD)I   // char *l = logo_buf[0] ? logo_buf : NULL;
 
   size_t used = 0; // i count each char from here so it's O(n) not O(n^2) cus i used to lowkey strlen the entire string everytime i loop through a char

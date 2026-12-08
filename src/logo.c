@@ -9,8 +9,9 @@
 #include "mem.h"
 #include "template.h"
 #include <width.h>
+#define MAX_LOGO_SIZE (1024 * 1024) // 1 MiB max
 #define RESET   "\033[0m"
-//#define RED   "\033[1;31m"
+#define RED   "\033[1;31m"
 #define COLOR "\033[1;37m"
 //#define BOLD_GRAY  "\033[1;90m"
 //#define ROW(color, label, fmt) color label ": " RESET fmt "\n"
@@ -41,9 +42,11 @@ char *get_inf(char *path){
     ['u'] = uptime_str,
     ['m'] = mem_str,
     ['a'] = ACCENT,
-    ['b'] = COLOR,
+    ['b'] = RED,
     ['r'] = RESET
 };
+
+
 
 
     static const char *DEFAULT_TMPL =
@@ -60,28 +63,47 @@ char *get_inf(char *path){
 
 
 char *fetch(char *p, char *fil){
-   
+       const char *logo[256] = {
+    ['a'] = ACCENT,
+    ['b'] = RED,
+    ['r'] = RESET
+};
     FILE *file = fopen(fil, "r");
 struct stat st;
 size_t size = (file && fstat(fileno(file), &st) == 0 && st.st_size > 0) ? (size_t)st.st_size : 0;
-char logo_buf[size + 1]; 
-//char logo_buf[8192] = {0};
+size_t out_cap = (size * 2) + 2048;
+size++;
+if (size > MAX_LOGO_SIZE) {
+    size = 0; 
+       fclose(file);
+        file = NULL;
+}
+char logo_buf[size]; 
     int width = 0;
+    
+    char* l = malloc(out_cap);
+      char *output = malloc(out_cap);
+    if (!output) {
+        if (file) fclose(file);
+        return NULL;
+    }
+  
     if (file){
         
       size_t n = fread(logo_buf, 1, sizeof(logo_buf) , file);
       logo_buf[n] = '\0';
       fclose(file);
       width = max_visual_width(logo_buf)+3; // yes this was painful it caused my entire family to burn down in a fire that was caused by calculating visual width
+      
+   render(l, out_cap, logo_buf, logo);
     }// I FUCKING HATE CALCUJLATING WIDTHSIAOHOIASHDASHD)I
-    char *l = logo_buf[0] ? logo_buf : NULL;
-size_t out_cap = (size * 2) + 2048;
-    char *output = malloc(size);
-if (!output) return NULL;
- //   static char output[8192];
- 
+   // char *l = logo_buf[0] ? logo_buf : NULL;
+
+
 size_t used = 0; // i count each char from here so it's O(n) not O(n^2) cus i used to lowkey strlen the entire string everytime i loop through a char
 output[used++] = '\n';
+
+
 while (l || p) {
      char *logo_line = l ? strsep(&l, "\n") : "";
      char *info_line = p ? strsep(&p, "\n") : "";
@@ -90,6 +112,6 @@ while (l || p) {
     used += (size_t)snprintf(output + used, out_cap - used, "%s%*s%s\n", logo_line, width - visual_width(logo_line),"", info_line);
 }
 
-
+free(l);
     return output;
 }

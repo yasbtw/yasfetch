@@ -28,4 +28,24 @@ static inline void render_tmpl(char *out, size_t max, const char *path, const ch
     }
     out[pos] = '\0';
 }
+
+
+
+static inline void render(char *out, size_t max, const char *tmpl, const char *vars[256]) {
+    size_t pos = 0;
+    int col = 0;
+
+    for (const char *p = tmpl; *p && pos < max - 1; p++) {
+        if (*p == '%' && p[1]) {
+            unsigned char k = (unsigned char)*++p;
+            col |= (k == 'r' && vars[k]);
+            pos += vars[k] ? (size_t)snprintf(out + pos, max - pos, "%s", vars[k]) : (out[pos] = (char)k, 1);
+        } else {
+            out[pos++] = *p;
+        }
+    }
+    if (col && pos < max - 1) pos += (size_t)snprintf(out + pos, max - pos, "\033[0m");
+    out[pos < max ? pos : max - 1] = '\0';
+}
+
 #endif

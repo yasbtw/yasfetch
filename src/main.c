@@ -7,6 +7,7 @@
 #define PRINT(str) write(1, (str), strlen(str))
 
 int main(int argc, char *argv[]) {
+    // reminder just make a config path var and find the two files like how i did in the arguement
  char* Logo_path = filepath("config/logo.txt");
  char* Template_path = filepath("config/template.txt");
 
@@ -45,10 +46,8 @@ int main(int argc, char *argv[]) {
 } else if (strcmp(argv[i], "-f") == 0 || strcmp(argv[i], "--f") == 0) {
          if (i + 1 < argc) {
             char* full_path = argv[++i];
-     
-        snprintf(Logo_path, strlen(Logo_path), "%s/%s", full_path, "logo.txt");
-             snprintf(Template_path, strlen(Logo_path), "%s/%s", full_path, "template.txt");
-     
+            snprintf(Logo_path, strlen(Logo_path), "%s/%s", full_path, "logo.txt");
+            snprintf(Template_path, strlen(Template_path), "%s/%s", full_path, "template.txt");
     }   else {
        
         PRINT("Error: -f requires config folder path\n");

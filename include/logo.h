@@ -16,13 +16,14 @@ char* fetch(char* p, char* fil);
    ['t'] = getenv("TERM") ?: "unknown",                                        \
    ['w'] = getenv("XDG_CURRENT_DESKTOP") ?: "tty",                             \
    ['h'] = u.nodename,                                                         \
-   ['k'] = u.release, \
-   ['g'] = get_cpu_info(),                                                          \
+   ['k'] = u.release,                                                          \
+   ['g'] = get_cpu_info(),                                                     \
    ['u'] = uptime_str,                                                         \
    ['m'] = mem_str,                                                            \
+   ['d'] = disk_str,                                                           \
    ['a'] = ACCENT,                                                             \
    ['b'] = RED,                                                                \
-   ['c'] = CYAN, \
+   ['c'] = CYAN,                                                     \
    ['r'] = RESET}
 
 

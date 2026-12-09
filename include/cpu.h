@@ -1,6 +1,6 @@
 #include <cpuid.h>
 
-char* get_cpu_info(){
+static inline char* get_cpu_info(){
     static unsigned int cpu[12]; // 12 ints = 48 bytes
     // unsigned int max_ext_level = __get_cpuid_max(0x80000000, NULL);
     // if (max_ext_level < 0x80000004) {

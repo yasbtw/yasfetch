@@ -10,6 +10,7 @@
 #include "uptime.h"
 #include "width.h"
 #include "cpu.h"
+#include "disk.h"
 struct utsname u;
 struct stat st;
 
@@ -17,11 +18,16 @@ char *get_inf(char *path) {
   if (uname(&u) != 0) return "UName couldn't load";
   mem_info_t mem;
   get_mem_info(&mem);
+   disk_info_t dis;   
+ disk_info(&dis);
+
   long up = get_uptime();
   char uptime_str[32];
   char mem_str[32];
+    char disk_str[32];
   snprintf(uptime_str, sizeof(uptime_str), "%lluh %llum", UPTIME_HOURS(up), UPTIME_MINUTES(up));
   snprintf(mem_str, sizeof(mem_str), "%.2f GiB / %.2f GiB", mem.used_gb, mem.total_gb);
+   snprintf(disk_str, sizeof(disk_str),"%.2f Gb / %.2f Gb", dis.used_gb, dis.total_gb);
   const char *vars[256] = VARS_LIST;
   static char inf[2048];
   render_tmpl(inf, sizeof(inf), path, DEFAULT_TMPL, vars);

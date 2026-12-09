@@ -4,6 +4,7 @@
 #include "logo.h"
 #include "path.h"
 #include <stdio.h>
+#include "disk.h"
 #define PRINT(str) write(1, (str), strlen(str))
 
 int main(int argc, char *argv[]) {

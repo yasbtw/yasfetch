@@ -1,3 +1,5 @@
+#ifndef LOGO_H
+#define LOGO_H
 char *get_inf(char* path);
 char* fetch(char* p, char* fil);
 
@@ -17,13 +19,14 @@ char* fetch(char* p, char* fil);
    ['w'] = getenv("XDG_CURRENT_DESKTOP") ?: "tty",                             \
    ['h'] = u.nodename,                                                         \
    ['k'] = u.release,                                                          \
-   ['g'] = get_cpu_info(),                                                     \
+   ['g'] = cpu,                                                     \
    ['u'] = uptime_str,                                                         \
    ['m'] = mem_str,                                                            \
    ['d'] = disk_str,                                                           \
    ['a'] = ACCENT,                                                             \
    ['b'] = RED,                                                                \
    ['c'] = CYAN,                                                     \
+   ['B'] = bat, \
    ['r'] = RESET}
 
 
@@ -42,3 +45,4 @@ char* fetch(char* p, char* fil);
 
 // #define BOLD_GRAY  "\033[1;90m"
 // #define ROW(color, label, fmt) color label ": " RESET fmt "\n"
+#endif

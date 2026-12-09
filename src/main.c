@@ -4,7 +4,7 @@
 #include "logo.h"
 #include "path.h"
 #include <stdio.h>
-#include "disk.h"
+
 #define PRINT(str) write(1, (str), strlen(str))
 
 int main(int argc, char *argv[]) {
@@ -12,7 +12,6 @@ int main(int argc, char *argv[]) {
     // reminder just make a config path var and find the two files like how i did in the arguement
  char* Logo_path = filepath("config/logo.txt");
  char* Template_path = filepath("config/template.txt");
-
    for (int i = 1; i < argc; i++) {
     if ((strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--help") == 0)) {
         const char help_msg[] =

@@ -19,7 +19,7 @@ static void scan_tmpl_vars(const char *path, const char *fallback, bool used[256
 
   if (!tmpl) return;
   for (size_t i = 0; tmpl[i] && tmpl[i + 1]; i++) {
-    if (tmpl[i] == '%') { // change '%' if your template uses a different prefix
+    if (tmpl[i] == '%') {  // change '%'if temp has diff prefix which is probably im gonna be choosing & i'm pretty unsure
       used[(unsigned char)tmpl[i + 1]] = true;
       i++;
     }

@@ -16,7 +16,8 @@ char* fetch(char* p, char* fil);
    ['t'] = getenv("TERM") ?: "unknown",                                        \
    ['w'] = getenv("XDG_CURRENT_DESKTOP") ?: "tty",                             \
    ['h'] = u.nodename,                                                         \
-   ['k'] = u.release,                                                          \
+   ['k'] = u.release, \
+   ['g'] = get_cpu_info(),                                                          \
    ['u'] = uptime_str,                                                         \
    ['m'] = mem_str,                                                            \
    ['a'] = ACCENT,                                                             \

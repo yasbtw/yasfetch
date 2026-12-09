@@ -7,6 +7,7 @@
 #define PRINT(str) write(1, (str), strlen(str))
 
 int main(int argc, char *argv[]) {
+
     // reminder just make a config path var and find the two files like how i did in the arguement
  char* Logo_path = filepath("config/logo.txt");
  char* Template_path = filepath("config/template.txt");

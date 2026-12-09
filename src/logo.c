@@ -9,7 +9,7 @@
 #include "template.h"
 #include "uptime.h"
 #include "width.h"
-
+#include "cpu.h"
 struct utsname u;
 struct stat st;
 

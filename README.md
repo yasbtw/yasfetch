@@ -3,6 +3,19 @@ A lightweight system information tool written in C, inspired by Fastfetch.
 
 ![example](image.png)
 
+
+<br><br>
+
+<img src="toro.png"  align="right" height="270px" width="400px">
+
+yasfetch is a fast command line system information tool written in C. It prints your system details next to custom art without pulling in heavy runtime overhead. It shows information that other people want to see
+
+It comes with a wide range of templates so you don't have to build a layout from scratch just to get something clean. Whether you want a compact two line header, a tight block for screenshots, or a fuller breakdown, you can switch styles quickly instead of rewriting everything by hand. Each template stays easy to tweak too, so starting from one that's close and adjusting labels, order, or spacing takes seconds
+
+<img src="arch.png"  align="right" height="270px" width="400px">
+
+
+It starts with a default setup you can edit freely instead of locking you into one rigid layout. Swap in custom ASCII art, reorder lines, and pick formats that fit your setup as your rice changes over time. Everything stays lightweight enough to finish in microseconds, even when you tweak spacing, labels, and separators to match the rest of your desktop. You can display an a custom ASCII file or nothing at all whatever fits the look you want without turning a simple fetch into a second project.<br clear="right">
 ### Features
 Displays system information alongside ASCII art.
 Customizable ASCII logo through logo.txt.
@@ -52,6 +65,8 @@ yasfetch -h                   # help
 
 `yasfetch` uses a lightweight, zero-allocation template engine to format system information. You can customize your output layout by editing `template.txt` using `%` placeholders.
 
+
+
 ## Available `%` Placeholders
 
 | Flag | Description | Example Output |
@@ -98,7 +113,7 @@ Edit logo.txt/template.txt to change the ASCII art displayed by yasfetch.
 - [x] Logo automatic padding width
 - [ ] Custom Image Support
 - [ ] Padding left option
-- [ ] Color reset per line
-- [ ] Hardware specifications
-- [ ] More configs
+- [x] Color reset per line
+- [x] Hardware specifications
+- [x] More configs
 - [ ] Add a third config file for global vars

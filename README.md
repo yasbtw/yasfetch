@@ -4,7 +4,7 @@ A lightweight system information tool written in C, inspired by Fastfetch.
 ![example](image.png)
 
 
-<br><br>
+<br>
 
 <img src="toro.png"  align="right" height="270px" width="400px">
 

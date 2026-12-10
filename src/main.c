@@ -4,6 +4,7 @@
 #include "logo.h"
 #include "path.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 #define PRINT(str) write(1, (str), strlen(str))
 
@@ -64,5 +65,6 @@ int main(int argc, char *argv[]) {
    // write(1, output, strlen(output));
    
     PRINT(output);
+    free(output); // forgive me for not adding this in the first place 
     return 0;
 }

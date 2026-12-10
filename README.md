@@ -16,10 +16,6 @@ It comes with a wide range of templates so you don't have to build a layout from
 
 
 It starts with a default setup you can edit freely instead of locking you into one rigid layout. Swap in custom ASCII art, reorder lines, and pick formats that fit your setup as your rice changes over time. Everything stays lightweight enough to finish in microseconds, even when you tweak spacing, labels, and separators to match the rest of your desktop. You can display an a custom ASCII file or nothing at all whatever fits the look you want without turning a simple fetch into a second project.<br clear="right">
-### Features
-Displays system information alongside ASCII art.
-Customizable ASCII logo through logo.txt.
-Lightweight and fast.
 
 ### Build
 Clone the repository:

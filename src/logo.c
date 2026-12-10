@@ -74,11 +74,14 @@ char *fetch(char *p, char *fil) { // I got ts so messy sorry been working on it
   char logo_buf[size];
   char *output = malloc(out_cap); // fixed memory leak in output
   char *l = malloc(out_cap); // fixed memory issue here i didn't notice i been using a second useless variable for freeing
+char *cur = l; // to hold the original address of malloc since i overwrite it sooo
 
-  if (!output) {
-    if (file) fclose(file);
-    return NULL;
-  }
+if (!output || !l) {
+  free(output);
+  free(cur);
+  if (file) fclose(file);
+  return NULL;
+}
 
   int width = 0;
   if (file) {
@@ -101,6 +104,6 @@ char *fetch(char *p, char *fil) { // I got ts so messy sorry been working on it
     width - visual_width(logo_line), "", info_line);
   }
 
-  free(l);
+  free(cur);
   return output;
 }

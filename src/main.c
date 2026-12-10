@@ -63,7 +63,7 @@ int main(int argc, char *argv[]) {
 
     char* output = fetch(get_inf(Template_path), Logo_path);
    // write(1, output, strlen(output));
-   
+   if (!output) return 1;
     PRINT(output);
     free(output); // forgive me for not adding this in the first place 
     return 0;

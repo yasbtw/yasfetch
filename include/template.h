@@ -41,8 +41,9 @@ static inline void render(char *out, size_t max, const char *tmpl, const char *v
             col |= (k == 'r' && vars[k]);
             pos += vars[k] ? (size_t)snprintf(out + pos, max - pos, "%s", vars[k]) : (out[pos] = (char)k, 1);
         } else {
+                        if (*p == '\n' && col) { pos += (size_t)snprintf(out + pos, max - pos, "\033[0m"); col = 0; }
             out[pos++] = *p;
-        }
+        } 
     }
     if (col && pos < max - 1) pos += (size_t)snprintf(out + pos, max - pos, "\033[0m");
     out[pos < max ? pos : max - 1] = '\0';

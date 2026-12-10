@@ -3,6 +3,6 @@
 %a%n%r@%h
 %a⚙︎ Kernel%r: %k
 %a★ Terminal%r: %t
-%aλ Wm%r:  %w
+%aλ Wm%r: %w
 %a⏱ Uptime%r: %u
-%a≡ Mem%r:    %m
+%a≡ Mem%r: %m

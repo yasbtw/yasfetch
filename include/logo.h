@@ -6,6 +6,7 @@ char* fetch(char* p, char* fil);
   #define MAX_LOGO_SIZE (1024 * 1024) // 1 MiB max
 
 
+
 #define RESET "\033[0m"
 #define RED "\033[1;31m"
 #define COLOR "\033[1;37m"
@@ -17,13 +18,14 @@ char* fetch(char* p, char* fil);
   {['n'] = getenv("USER") ?: "user",                                           \
    ['t'] = getenv("TERM") ?: "unknown",                                        \
    ['w'] = getenv("XDG_CURRENT_DESKTOP") ?: "tty",                             \
+   ['s'] = cfg.seperator, \
    ['h'] = u.nodename,                                                         \
    ['k'] = u.release,                                                          \
    ['g'] = cpu,                                                     \
    ['u'] = uptime_str,                                                         \
    ['m'] = mem_str,                                                            \
    ['d'] = disk_str,                                                           \
-   ['a'] = ACCENT,                                                             \
+   ['a'] = cfg.accent,                                                             \
    ['b'] = RED,                                                                \
    ['c'] = CYAN,                                                     \
    ['B'] = bat, \
@@ -41,8 +43,4 @@ char* fetch(char* p, char* fil);
 ['v'] = BOLD, \
 ['r'] = RESET} 
 
-
-
-// #define BOLD_GRAY  "\033[1;90m"
-// #define ROW(color, label, fmt) color label ": " RESET fmt "\n"
 #endif

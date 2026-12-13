@@ -13,7 +13,9 @@
 #include "disk.h"
 #include "battery.h"
 #include "scan.h"
+#include "config.h"
 struct utsname u;
+#include "hex2ansi.h"
 struct stat st;
 
 char *get_inf(char *path) {
@@ -49,6 +51,9 @@ char *get_inf(char *path) {
   if (used['g']){
     cpu = get_cpu_info();
   }
+  char* accent = cfg.accent;
+  hex2ansi(cfg.accent, accent);
+  char* seperator;
   const char *vars[256] = VARS_LIST;
   static char inf[2048];
   render_tmpl(inf, sizeof(inf), path, DEFAULT_TMPL, vars);
@@ -90,7 +95,7 @@ if (!output || !l) {
     fclose(file);
     // in a fire that was caused by calculating visual width
     render(l, out_cap, logo_buf, logo);
-    width = max_visual_width(l) + 3; // yes this was painful it caused my entire family to burn down
+    width = max_visual_width(l) + cfg.spacing; // yes this was painful it caused my entire family to burn down
   } // I FUCKING HATE CALCUJLATING WIDTHSIAOHOIASHDASHD)I   // char *l = logo_buf[0] ? logo_buf : NULL;
 
   size_t used = 0; // i count each char from here so it's O(n) not O(n^2) cus i used to lowkey strlen the entire string everytime i loop through a char
@@ -103,7 +108,7 @@ if (!output || !l) {
     used += (size_t)snprintf(output + used, out_cap - used, "%s%*s%s\n", logo_line,
     width - visual_width(logo_line), "", info_line);
   }
-
+  
   free(cur);
   return output;
 }

@@ -4,15 +4,11 @@ set(CMAKE_C_STANDARD 11)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "src/*.c")
 add_executable(yasfetch
     ${SOURCES}
 )
 target_include_directories(yasfetch PRIVATE include)
-
-
-
 
 add_custom_command(TARGET yasfetch POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory

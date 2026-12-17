@@ -17,6 +17,7 @@ Config cfg = {
     .accent = "#FFFF00",
     .padding = 16,
     .seperator = ": ",
+    .format = "%",
 };
 
 int loadcfg(const char *path) {
@@ -36,6 +37,7 @@ int loadcfg(const char *path) {
             {"accent", cfg.accent},
             {"spacing", NULL, &cfg.spacing},
             {"seperator", cfg.seperator},
+            {"format", cfg.format},
 
     };
     size_t nfields = sizeof(fields) / sizeof(fields[0]);

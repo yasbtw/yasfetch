@@ -6,6 +6,7 @@ typedef struct {
     char logo[192];
     char accent[192];
     char seperator[192];
+    char format[2];
     int spacing;
     int padding;
 } Config;

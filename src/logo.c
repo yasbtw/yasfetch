@@ -56,27 +56,22 @@ char *get_inf(char *path) {
   char* seperator;
   const char *vars[256] = VARS_LIST;
   static char inf[2048];
-  render_tmpl(inf, sizeof(inf), path, DEFAULT_TMPL, vars);
+  render_tmpl(inf, sizeof(inf), path, DEFAULT_TMPL, vars, cfg.format[0]);
   return inf;
 }
 
-char *fetch(char *p, char *fil) { // I got ts so messy sorry been working on it
-  // got my hands so dirty with this fuck
-
-  const char *logo[256] = COLOR_LIST;
-
-  FILE *file = fopen(fil, "r");
-
-  size_t size = (file && fstat(fileno(file), &st) == 0 && st.st_size > 0) ? (size_t)st.st_size : 0;
-  size_t out_cap = (size * 2) + 2048;
+char *fetch(char *p, char *file) {
+ const char *logo[256] = COLOR_LIST;
+ 
+int fd = open(file, O_RDONLY);
+  size_t size = (fd >= 0 && fstat(fd, &st) == 0 && st.st_size > 0) ? (size_t)st.st_size : 0;
 
   if (size > MAX_LOGO_SIZE) {
     size = 0;
-    fclose(file);
-    file = NULL;
+    if (fd >= 0) close(fd);
+    fd = -1;
   }
-
-  char logo_buf[size];
+  size_t out_cap = (size * 2) + 2048;
   char *output = malloc(out_cap); // fixed memory leak in output
   char *l = malloc(out_cap); // fixed memory issue here i didn't notice i been using a second useless variable for freeing
 char *cur = l; // to hold the original address of malloc since i overwrite it sooo
@@ -84,31 +79,42 @@ char *cur = l; // to hold the original address of malloc since i overwrite it so
 if (!output || !l) {
   free(output);
   free(cur);
-  if (file) fclose(file);
+  if (fd >= 0) close(fd);
   return NULL;
 }
-
   int width = 0;
-  if (file) {
-    size_t n = fread(logo_buf, 1, sizeof(logo_buf), file);
-    logo_buf[n] = '\0';
-    fclose(file);
-    // in a fire that was caused by calculating visual width
-    render(l, out_cap, logo_buf, logo);
+  if (fd >= 0) {
+    size_t n = read(fd, l, size);
+    l[n] = '\0';
+    close(fd);
+    render(l, out_cap, logo);
     width = max_visual_width(l) + cfg.spacing; // yes this was painful it caused my entire family to burn down
-  } // I FUCKING HATE CALCUJLATING WIDTHSIAOHOIASHDASHD)I   // char *l = logo_buf[0] ? logo_buf : NULL;
-
+  }
   size_t used = 0; // i count each char from here so it's O(n) not O(n^2) cus i used to lowkey strlen the entire string everytime i loop through a char
   output[used++] = '\n';
 
   while (l || p) {
     char *logo_line = l ? strsep(&l, "\n") : "";
     char *info_line = p ? strsep(&p, "\n") : "";
+    
+    
     if (!*logo_line && !*info_line && !l && !p) break;
-    used += (size_t)snprintf(output + used, out_cap - used, "%s%*s%s\n", logo_line,
-    width - visual_width(logo_line), "", info_line);
+    
+        size_t logo_len = strlen(logo_line);                       
+    size_t info_len = strlen(info_line);                       
+    int pad = width - visual_width(logo_line);       
+
+ //   size_t total = logo_len + (size_t)pad + info_len + 1;        
+//    if (used + total >= out_cap) break;                     
+
+    memcpy(output + used, logo_line, logo_len); used += logo_len;
+    memset(output + used, ' ', (size_t)pad);     used += (size_t)pad;
+    memcpy(output + used, info_line, info_len); used += info_len; 
+    output[used++] = '\n';                                   
+    // used += (size_t)snprintf(output + used, out_cap - used, "%s%*s%s\n", logo_line,
+    // width - visual_width(logo_line), "", info_line);
   }
-  
+  output[used] = '\0';            
   free(cur);
   return output;
 }

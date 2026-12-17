@@ -14,7 +14,4 @@ static inline char *filepath(char* file){
         if (slash) strcpy(slash + 1, file);
         return path;
     }
-
-
-
 #endif

@@ -20,9 +20,9 @@ static void print_b64(const unsigned char *in, size_t len) {
 
 int kitty_show_png_path(const char *path) {
     char* abs_path = filepath("image.png");
-fputs("\033[6A", stdout); // only up
+fputs("\033[6A", stdout); // only up\
 
-    fputs("\033_Ga=T,f=100,t=f,q=2,r=5;", stdout);
+    fputs("\033_Ga=T,f=100,t=f,q=2,r=2;", stdout);
     print_b64((const unsigned char *)abs_path, strlen(abs_path));
     fputs("\033\\\n", stdout);
 fputs("\r\033[6B", stdout);

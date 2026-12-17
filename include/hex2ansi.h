@@ -1,3 +1,5 @@
+#ifndef HEX_H
+#define HEX_H
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -15,3 +17,4 @@ static int hex2ansi(const char *hex, char out[24]) {
     snprintf(out, 24, "\x1b[38;2;%u;%u;%um", r, g, b);
    return 0;
 }
+#endif

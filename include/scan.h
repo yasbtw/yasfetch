@@ -1,3 +1,6 @@
+#ifndef SCAN_H
+#define SCAN_H
+
 #include <string.h>
 #include <stdio.h>
 #include <stdbool.h>
@@ -25,3 +28,4 @@ static void scan_tmpl_vars(const char *path, const char *fallback, bool used[256
     }
   }
 }
+#endif

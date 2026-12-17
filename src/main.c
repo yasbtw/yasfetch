@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include "kitty.h"
 #include "config.h"
-#include "hex2ansi.h"
+//#include "hex2ansi.h"
 #define PRINT(str) write(1, (str), strlen(str))
 
 
@@ -71,12 +71,12 @@ loadcfg( filepath("config/config.conf"));
      }
  //  printf("host=%s\ntheme=%s\npadding=%d logo=%s %s\n", cfg.template,cfg.logo, cfg.padding,Logo_path,Template_path);
 
-
     char* output = fetch(get_inf(Template_path), Logo_path);
    if (!output) return 1;
    
     PRINT(output);
-   //   kitty_show_png_path("image.png");
+  //    kitty_show_png_path("image.png");
+
     free(output); // forgive me for not adding this in the first place 
     return 0;
 }

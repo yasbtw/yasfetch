@@ -1,0 +1,14 @@
+
+╭───────────╮
+│  user    │ %n
+│  hname   │ %k
+│ 󰻀 distro  │ %k
+│ 󰌢 kernel  │ %k
+│ 󰥔 uptime  │ %u
+│  term    │ %t
+│ 󰏖 wm      │ %w
+│  CPU     │ %g
+│ 󰍛 memory  │ %m
+├───────────┤
+│ 󰏘 colors  │ %l
+╰───────────╯

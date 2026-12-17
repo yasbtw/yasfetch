@@ -6,4 +6,3 @@
 %aλ Wm%r%s %w
 %a⏱ Uptime%r%s %u
 %a≡ Mem%r%s %m
-
